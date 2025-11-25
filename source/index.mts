@@ -73,7 +73,7 @@ await fs.writeFile(
           `}"
           javascript="${javascript`
             this.isModified = false;
-            this.onchange = () => {
+            this.oninput = () => {
               window.history.pushState(null, "", "?" + new URLSearchParams(javascript.serialize(this)).toString());
             };
           `}"
