@@ -113,11 +113,7 @@ await fs.writeFile(
                     const value = Number(element.value) - 1;
                     if (value < -8) return;
                     element.value = (0 <= value ? "+" : "") + String(value);
-                    element.dispatchEvent(new Event("change", {
-                      bubbles: true,
-                      cancelable: false,
-                      composed: false,
-                    }));
+                    element.dispatchEvent(new Event("input", { bubbles: true }));
                   };
                 `}"
               >
@@ -146,11 +142,7 @@ await fs.writeFile(
                     const value = Number(element.value) + 1;
                     if (8 < value) return;
                     element.value = (0 <= value ? "+" : "") + String(value);
-                    element.dispatchEvent(new Event("change", {
-                      bubbles: true,
-                      cancelable: false,
-                      composed: false,
-                    }));
+                    element.dispatchEvent(new Event("input", { bubbles: true }));
                   };
                 `}"
               >
